@@ -12,7 +12,16 @@ import java.util.Map;
 public class Main {
 
     private final Map<String, Integer> users = new HashMap<>();
+    private final StudentCourseRepository studentCourseRepository;
 
+    public Main(StudentCourseRepository studentCourseRepository) {
+        this.studentCourseRepository = studentCourseRepository;
+    }
+
+    @GetMapping("/students_courses")
+    public java.util.List<StudentCourse> getStudentCourses() {
+        return studentCourseRepository.findAll();
+    }
     public static void main(String[] args) {
         SpringApplication.run(Main.class, args);
     }
