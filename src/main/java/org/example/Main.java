@@ -2,13 +2,26 @@ package org.example;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @SpringBootApplication
 @RestController
 public class Main {
 
+    private final Map<String, Integer> users = new HashMap<>();
+    private final StudentCourseRepository studentCourseRepository;
+
+    public Main(StudentCourseRepository studentCourseRepository) {
+        this.studentCourseRepository = studentCourseRepository;
+    }
+
+    @GetMapping("/students_courses")
+    public java.util.List<StudentCourse> getStudentCourses() {
+        return studentCourseRepository.findAll();
+    }
     public static void main(String[] args) {
         SpringApplication.run(Main.class, args);
     }
@@ -17,6 +30,16 @@ public class Main {
     public String hello() {
         return "Hello Spring Boot!";
     }
+
+    @PostMapping("/users")
+    public String addUser(@RequestParam String name,
+                          @RequestParam int age) {
+        users.put(name, age);
+        return "登録しました: " + name + " " + age + "歳";
+    }
+
+    @GetMapping("/users")
+    public Map<String, Integer> getUsers() {
+        return users;
+    }
 }
-
-
